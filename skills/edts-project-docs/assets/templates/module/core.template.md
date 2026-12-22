@@ -27,5 +27,5 @@ What other code uses from this module. "Used by" counts files that reference the
 ## Related
 
 - Architecture: [ARCHITECTURE.md](../../ARCHITECTURE.md)
-- Services: [<service>](../../services/<rest|sdk>/<service>.md)
-- Flows: [<flow>](../../flows/<variant>/<flow>.md)
+- Services: [<sdk>](../../services/sdk/<sdk>.md), [<service>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/services/<service>.md)
+- Flows: [<flow>](../../flows/sequence/<flow>.md), [<journey>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/journeys/<flow>.md)

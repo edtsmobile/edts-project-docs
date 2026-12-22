@@ -6,7 +6,7 @@ Writes to docs/flows/sequence/<flow>.md. Every arrow must match a call found in 
 
 <One sentence: what triggers this flow and what it achieves.>
 
-**Modules involved:** <module>, <module> · **Services:** [<service>](../../services/<rest|sdk>/<service>.md)
+**Modules involved:** <module>, <module> · **Services:** [<sdk>](../../services/sdk/<sdk>.md), [<service>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/services/<service>.md)
 
 ## Happy Path
 

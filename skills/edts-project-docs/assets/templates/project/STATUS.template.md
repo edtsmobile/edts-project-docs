@@ -1,7 +1,8 @@
 <!--
 Template for docs/STATUS.md. Replace the example rows with the real inventory. Remove this comment.
 Statuses: todo | in-progress | done | blocked
-Type: <type>/<variant>, the template and folder (module/feature, module/core, flow/sequence, flow/journey, service/rest, service/sdk)
+Type: <type>/<variant> (module/feature, module/core, flow/sequence, flow/journey, service/rest, service/sdk)
+Shared docs (service/rest, flow/journey) live in edts-mobile-docs; prefix their Doc path with `edts-mobile-docs:`.
 -->
 # Documentation Status
 
@@ -24,14 +25,15 @@ Markdown in `AGENTS.md` and `docs/`. Never touches source files.
 | D03 | `docs/modules/core/<module>.md` | module/core | todo | | | |
 | D04 | `docs/modules/feature/<area>.md` | module/feature | todo | | | |
 | D05 | `docs/flows/sequence/<flow>.md` | flow/sequence | todo | | | |
+| D06 | `edts-mobile-docs: docs/<product>/journeys/<flow>.md` | flow/journey | todo | | | shared with Android/iOS |
 
 ## Service Tasks
 
-One doc per backend service class (`docs/services/rest/`) or SDK (`docs/services/sdk/`). Never touches source files.
+One doc per backend service / API domain (`edts-mobile-docs: docs/<product>/services/`, shared) or SDK (`docs/services/sdk/`, app repo). Never touches source files.
 
 | ID | Doc | Type | Status | Owner | PR | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| S01 | `docs/services/rest/<service>.md` | service/rest | todo | | | `<path to service class>` |
+| S01 | `edts-mobile-docs: docs/<product>/services/<service>.md` | service/rest | todo | | | `<backend domain / path prefix>` |
 | S02 | `docs/services/sdk/<sdk>.md` | service/sdk | todo | | | `<pod / Gradle dependency>` |
 
 ## Code Doc Tasks

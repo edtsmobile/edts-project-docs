@@ -23,7 +23,7 @@ Claude-only notes, if any, go below that line. Never duplicate `AGENTS.md` conte
 
 | Section | Content | How to get it |
 | --- | --- | --- |
-| Title + summary | App name, platform, 1–2 sentences on what the app does and for whom | `README.md`, app display name, main screens |
+| Title + summary | App name, platform, `Product: <product>` slug (shared by Android and iOS for `edts-mobile-docs`), 1–2 sentences on what the app does and for whom | `README.md`, app display name, main screens; ask user if `Product:` is unknown |
 | Build & test | Workspace/project, schemes or variants, exact build and test commands | `xcodebuild -list`, `./gradlew tasks`; run them |
 | Configuration | Which config files are needed and who provides them (names only, never values) | `.xcconfig`, `Info.plist` keys, `local.properties`, `google-services.json` |
 | Architecture | Pattern in one or two lines, link to `docs/ARCHITECTURE.md` | [3-architecture.md](3-architecture.md) |
@@ -34,6 +34,7 @@ Claude-only notes, if any, go below that line. Never duplicate `AGENTS.md` conte
 
 ## Writing Rules
 
+- Include a `Product: <product>` line right below the summary (kebab-case product slug shared by both the Android and iOS repos, e.g. `Product: emart`). It determines the `docs/<product>/` folder in `edtsmobile/edts-mobile-docs`. If an existing `AGENTS.md` is missing `Product:`, ask the user and add it.
 - Commands go in code blocks and must be copy-pasteable. Run every command you document; mark any you could not run as unverified.
 - Use the real scheme, target, flavor, and module names.
 - "Where things live" lists folders, not every file. 5–12 rows.

@@ -30,12 +30,6 @@ Start with `AGENTS.md` in the project root for build steps, configuration, and g
 
 ## Services
 
-### REST — backend API
-
-| Doc | Covers |
-| --- | --- |
-| [<ServiceName>](services/rest/<service>.md) | <one line: domain + main endpoints> |
-
 ### SDK
 
 | Doc | Covers |
@@ -50,8 +44,18 @@ Start with `AGENTS.md` in the project root for build steps, configuration, and g
 | --- | --- |
 | [<Flow>](flows/sequence/<flow>.md) | <one line: trigger → outcome> |
 
-### Journey — screens and user choices
+## Shared docs
+
+Cross-platform docs shared by Android and iOS live in [`edtsmobile/edts-mobile-docs`](https://github.com/edtsmobile/edts-mobile-docs/tree/main/docs/<product>).
+
+### Services (REST)
 
 | Doc | Covers |
 | --- | --- |
-| [<Journey>](flows/journey/<flow>.md) | <one line: who, from where, ends with> |
+| [<ServiceName>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/services/<service>.md) | <one line: domain + main endpoints> |
+
+### Journeys
+
+| Doc | Covers |
+| --- | --- |
+| [<Journey>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/journeys/<flow>.md) | <one line: who, from where, ends with> |

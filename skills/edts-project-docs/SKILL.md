@@ -26,42 +26,83 @@ Templates live in [assets/templates/](assets/templates/), one folder per doc typ
 | `assets/templates/project/AGENTS.template.md` | `AGENTS.md` (`ARCHITECTURE`, `STATUS` → `docs/`) |
 | `assets/templates/project/INDEX.template.md` | `docs/README.md` (the docs index) |
 | `assets/templates/module/<variant>.template.md` | `docs/modules/<variant>/<name>.md` |
-| `assets/templates/service/<variant>.template.md` | `docs/services/<variant>/<name>.md` |
-| `assets/templates/flow/<variant>.template.md` | `docs/flows/<variant>/<name>.md` |
+| `assets/templates/service/sdk.template.md` | `docs/services/sdk/<sdk>.md` |
+| `assets/templates/service/rest.template.md` | `edts-mobile-docs`: `docs/<product>/services/<service>.md` (shared) |
+| `assets/templates/flow/sequence.template.md` | `docs/flows/sequence/<flow>.md` |
+| `assets/templates/flow/journey.template.md` | `edts-mobile-docs`: `docs/<product>/journeys/<flow>.md` (shared) |
 
-| Doc type | Variants (`<type>/<variant>`) |
-| --- | --- |
-| Module | `module/feature`, `module/core` |
-| Flow | `flow/sequence`, `flow/journey` |
-| Service | `service/rest`, `service/sdk` |
+| Doc type | Variants (`<type>/<variant>`) | Where it lives |
+| --- | --- | --- |
+| Module | `module/feature`, `module/core` | App repo (`docs/modules/`) |
+| Flow | `flow/sequence` / `flow/journey` | App repo (`docs/flows/sequence/`) / Shared (`edts-mobile-docs`) |
+| Service | `service/sdk` / `service/rest` | App repo (`docs/services/sdk/`) / Shared (`edts-mobile-docs`) |
 
-Pick the variant with the rules in references 4 and 5, unless the user or the task row names one. **The folder is the template**: a doc in `docs/flows/journey/` uses `flow/journey`. Write the same `<type>/<variant>` in the task's **Type** column. Several variants of one type can be used in the same project.
+Pick the variant with the rules in references 4 and 5, unless the user or the task row names one. **The folder is the template**: a doc in `docs/flows/sequence/` uses `flow/sequence`; a doc in `edts-mobile-docs/docs/<product>/journeys/` uses `flow/journey`. Write the same `<type>/<variant>` in the task's **Type** column. Several variants of one type can be used in the same project.
 
 ## Output Layout
 
+App repo (platform-specific docs):
+
 ```
 <repo root>/
-├── AGENTS.md              # entry point for agents and new engineers
+├── AGENTS.md              # entry point for agents and new engineers (includes Product:)
 ├── CLAUDE.md              # one line: @AGENTS.md
 └── docs/
-    ├── README.md          # docs index: every doc, grouped by type and variant
-    ├── SUMMARY.md         # only with edts-book-docs: book sidebar, same docs as README.md
+    ├── README.md          # docs index: local docs + Shared docs (GitHub URLs)
+    ├── SUMMARY.md         # only with edts-book-docs: book sidebar, local docs only
     ├── STATUS.md          # shared task list + open questions
     ├── ARCHITECTURE.md
     ├── modules/
     │   ├── feature/<area>.md      # screens users see
     │   └── core/<module>.md       # shared code
     ├── services/
-    │   ├── rest/<service>.md      # own backend API
     │   └── sdk/<sdk>.md           # Firebase, payment, analytics…
     └── flows/
-        ├── sequence/<flow>.md     # code calls across layers
-        └── journey/<flow>.md      # screens and user choices
+        └── sequence/<flow>.md     # code calls across layers
 ```
+
+Team docs repo (`edtsmobile/edts-mobile-docs`, shared across Android and iOS per product):
+
+```
+<edts-mobile-docs>/
+└── docs/
+    └── <product>/
+        ├── README.md              # index of shared docs for this product
+        ├── services/<service>.md  # service/rest — backend API contract
+        └── journeys/<flow>.md     # flow/journey — screens and user choices
+```
+
+## Shared Docs (`edtsmobile/edts-mobile-docs`)
+
+**Mandatory EDTS rule (always on):** a doc whose content is the same on Android and iOS lives **once per product** in `edtsmobile/edts-mobile-docs`; a doc about one app's code stays in the app repo. Today, **`service/rest`** and **`flow/journey`** are shared; everything else stays in the app repo.
+
+1. **Product slug:** read the `Product:` line from the app repo's `AGENTS.md` (kebab-case, e.g. `emart`). If it is missing, ask the user for the product slug and add `Product: <product>` to `AGENTS.md` first.
+2. **Where to write (never clone `edts-mobile-docs`):**
+   - **Local clone known from context:** if a local clone path to `edts-mobile-docs` is already known in the session context (or given by the user), read and edit files there directly. Do not auto-commit or push; list the changed files in the final report for a separate PR.
+   - **No local clone → automatic Draft PR via `gh` CLI (GitHub API):** developers do **not** need a local clone. If all prerequisites below pass, read existing files, commit changes on a new branch via `gh api`, and open a **Draft PR** (`gh pr create --draft`) in `edtsmobile/edts-mobile-docs`.
+   - **Prerequisites not met:** do not clone `edts-mobile-docs` and do not write shared docs in the app repo. Add (or keep) a `todo` row in `docs/STATUS.md` (`edts-mobile-docs: docs/<product>/...`) noting which prerequisite is missing, and report it at the end.
+3. **Prerequisites for automatic Draft PR (verify before writing):**
+   - `gh` CLI is installed (`gh --version`).
+   - GitHub auth is active (`gh auth status` succeeds).
+   - The authenticated account has write/push access to `edtsmobile/edts-mobile-docs` (`gh api repos/edtsmobile/edts-mobile-docs --jq '.permissions.push'` returns `true`, with `repo` / Contents + Pull Requests write permissions).
+   - `Product: <product>` is set in `AGENTS.md`.
+   - The generated content passes the **Safety** and **Shared docs** checks in [references/7-review-checklist.md](references/7-review-checklist.md) (no secrets, tokens, keys, passwords, or private hostnames) **before** any `gh api` write call.
+4. **Automatic Draft PR steps (`gh` API, no clone):**
+   - Check `edtsmobile/edts-mobile-docs` for branch naming or PR conventions (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `.github/` via `gh api repos/edtsmobile/edts-mobile-docs/contents/...`). Follow the repo's branch naming convention; if none is defined yet, fall back to `docs/<product>-<short-topic>`.
+   - Check existing files under `docs/<product>/services/` or `docs/<product>/journeys/` and `docs/<product>/README.md` with `gh api repos/edtsmobile/edts-mobile-docs/contents/docs/<product>/...` (fetch `content` and `sha` for any existing file to update).
+   - Branch from `main`: get `main` SHA (`gh api repos/edtsmobile/edts-mobile-docs/git/ref/heads/main --jq '.object.sha'`) and create the new branch (`gh api -X POST repos/edtsmobile/edts-mobile-docs/git/refs`).
+   - Create or update each shared file and `docs/<product>/README.md` on that branch with `gh api -X PUT repos/edtsmobile/edts-mobile-docs/contents/<path>` (include `sha` when updating an existing file).
+   - Open a **Draft PR** targeting `main`: `gh pr create --repo edtsmobile/edts-mobile-docs --base main --head <branch> --draft --title "..." --body "..."`.
+   - Record the Draft PR URL in `docs/STATUS.md` (**PR** column) and in the final report.
+5. **One doc, no duplicates:** always check existing files in `docs/<product>/services/` or `journeys/` first (in the local clone or via `gh api`). If the other platform already wrote it, update it in place — never create a second copy.
+6. **Platform differences:** keep both platforms in one doc. Mark any platform-specific behavior inline with `Android:` / `iOS:`. Keep shared docs focused on the API contract or user journey; leave client class names and file paths in the app repo's module and sequence docs.
+7. **Update both indexes:** add every shared doc to `docs/<product>/README.md` in `edts-mobile-docs` (create it if missing) **and** to the **Shared docs** section of the app repo's `docs/README.md` using its GitHub URL: `https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/<services|journeys>/<name>.md`.
+8. **Existing local copies:** if an app repo already has `docs/services/rest/<name>.md` or `docs/flows/journey/<name>.md`, merge its content into the shared doc in `edts-mobile-docs` and replace the local file with a short pointer linking to the shared GitHub URL. Update `docs/README.md` (and `docs/SUMMARY.md` if `book.toml` exists).
+9. **Separate PR:** changes in `edts-mobile-docs` always go in their own PR (opened automatically as a Draft PR via `gh`, or opened by the user from a local clone). Merge the `edts-mobile-docs` PR before or alongside the app repo PR so the links in `docs/README.md` resolve immediately. List all created or updated files (and the Draft PR URL if opened) in the final report.
 
 ## Scope
 
-This skill writes **Markdown only**: `AGENTS.md`, `CLAUDE.md`, and everything under `docs/`. **Never edit a source file**; read source, write docs.
+This skill writes **Markdown only**: `AGENTS.md`, `CLAUDE.md`, `docs/` in the app repo, and shared docs under `docs/<product>/` in `edts-mobile-docs`. **Never edit a source file**; read source, write docs.
 
 Doc comments in source (DocC `///`, KDoc `/** */`), `.docc` catalogs, and Dokka belong to the `edts-code-docs` skill. If the user asks for them, say so and stop; do not write them here. `C` rows in `docs/STATUS.md` are also handled by `edts-code-docs`.
 
@@ -74,9 +115,9 @@ Work in this order. Stop where the user asked — "add AGENTS.md" means steps 1�
 1. `docs/STATUS.md` — inventory of all tasks — [references/6-status-tracking.md](references/6-status-tracking.md)
 2. `AGENTS.md` + `CLAUDE.md` — [references/2-agents-md.md](references/2-agents-md.md)
 3. `docs/ARCHITECTURE.md` — [references/3-architecture.md](references/3-architecture.md)
-4. `docs/modules/`, `docs/flows/` — [references/4-module-docs.md](references/4-module-docs.md)
-5. `docs/services/` — [references/5-service-docs.md](references/5-service-docs.md)
-6. `docs/README.md` — add every doc written in this run to the index (see below)
+4. `docs/modules/`, `docs/flows/sequence/`, and shared journeys in `edts-mobile-docs` — [references/4-module-docs.md](references/4-module-docs.md)
+5. `docs/services/sdk/` and shared REST services in `edts-mobile-docs` — [references/5-service-docs.md](references/5-service-docs.md)
+6. `docs/README.md` (and `<edts-mobile-docs>/docs/<product>/README.md` for shared docs) — add every doc written in this run to the index (see below)
 
 For a large project, finish after step 3, write the index, leave the rest as `todo` rows in `docs/STATUS.md`, and report. The team picks up the remaining rows in task mode.
 
@@ -90,18 +131,19 @@ Follow [references/6-status-tracking.md](references/6-status-tracking.md). A `C`
 2. Find docs that mention the changed paths, types, or commands (`grep -rn` in `AGENTS.md` and `docs/`).
 3. Edit only the affected sections. Do not rewrite unaffected docs.
 4. If the change adds a module, create its `docs/modules/<variant>/<module>.md`, add it to `ARCHITECTURE.md`, and append its rows to `docs/STATUS.md`.
-5. If an endpoint, request/response model, or SDK call changed, update its `docs/services/` doc.
-6. Update `docs/README.md` (and `docs/SUMMARY.md` if the project has `book.toml`) if a doc was added, moved, or renamed.
+5. If an endpoint or request/response contract changed, update the shared `service/rest` doc in `edts-mobile-docs` (in the local clone if known, or via an automatic `gh` Draft PR if prerequisites pass; otherwise add a `todo` row to `docs/STATUS.md`). If an SDK call changed, update `docs/services/sdk/<sdk>.md`.
+6. Update `docs/README.md` (and `<edts-mobile-docs>/docs/<product>/README.md` for shared docs, plus `docs/SUMMARY.md` for local docs if the project has `book.toml`) if a doc was added, moved, or renamed.
 
 ### Docs index — `docs/README.md`
 
 One page that lists every doc that exists, grouped by type and variant, with a one-line "Covers" summary each. GitHub, GitLab and Bitbucket show it automatically when someone opens `docs/`. Use [assets/templates/project/INDEX.template.md](assets/templates/project/INDEX.template.md).
 
 - Update it in **every** run that adds, moves, renames, or removes a doc, including task mode.
+- List shared docs (`service/rest` and `flow/journey`) under **Shared docs** by their GitHub URL in `edtsmobile/edts-mobile-docs`.
 - List only docs that exist. Planned docs stay in `docs/STATUS.md`.
 - Drop sections and variant tables that have no docs yet.
 
-**Book sidebar:** if the project has `book.toml` (it uses the `edts-book-docs` skill), make the same change in `docs/SUMMARY.md`: same docs and groups as the index, variant groups as unlinked entries (`- [Feature]()`) with docs indented under them. Then end the report with: "To read it as a book, run `/edts-book-docs`." Never run mdBook from this skill.
+**Book sidebar:** if the project has `book.toml` (it uses the `edts-book-docs` skill), make the same change in `docs/SUMMARY.md` for local docs under `docs/`: same groups as the index, variant groups as unlinked entries (`- [Feature]()`) with docs indented under them. Omit external links from **Shared docs** (mdBook only renders files under `docs/`; shared links stay clickable on the home page `docs/README.md`). Then end the report with: "To read it as a book, run `/edts-book-docs`." Never run mdBook from this skill.
 
 ## Core Rules
 

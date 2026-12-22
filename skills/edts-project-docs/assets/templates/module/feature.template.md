@@ -6,7 +6,7 @@ Writes to docs/modules/feature/<area>.md. Replace every <placeholder>. Remove se
 
 <One or two sentences: what the user can do here and why it matters to the app.>
 
-**Folders:** `<path>`, `<path>` · **Services:** [<service>](../../services/<rest|sdk>/<service>.md) · **Entry from:** <screen / tab / deep link / push>
+**Folders:** `<path>`, `<path>` · **Services:** [<sdk>](../../services/sdk/<sdk>.md), [<service>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/services/<service>.md) · **Entry from:** <screen / tab / deep link / push>
 
 ## Screens
 
@@ -24,7 +24,7 @@ Writes to docs/modules/feature/<area>.md. Replace every <placeholder>. Remove se
 
 | Data | Loaded by | Service | Cached / stored |
 | --- | --- | --- | --- |
-| <e.g. cart items> | `<ViewModel.method>` | [<service>](../../services/<rest|sdk>/<service>.md) | <Core Data / Room / none> |
+| <e.g. cart items> | `<ViewModel.method>` | [<service>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/services/<service>.md) | <Core Data / Room / none> |
 
 ## Screen States
 
@@ -42,4 +42,4 @@ Writes to docs/modules/feature/<area>.md. Replace every <placeholder>. Remove se
 
 ## Related
 
-- Flows: [<flow>](../../flows/<variant>/<flow>.md)
+- Flows: [<flow>](../../flows/sequence/<flow>.md), [<journey>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/journeys/<flow>.md)

@@ -1,6 +1,7 @@
 <!--
-Template for docs/SUMMARY.md — the mdBook sidebar. Same docs and groups as docs/README.md.
-List only docs that exist. Variant groups are unlinked entries ("- [Feature]()"). Remove parts and groups with no docs. Remove this comment.
+Template for docs/SUMMARY.md — the mdBook sidebar. Same local docs and groups as docs/README.md.
+List only local docs that exist under docs/. Omit external Shared docs URLs (they stay clickable on docs/README.md, the book home page).
+Variant groups are unlinked entries ("- [Feature]()"). Remove parts and groups with no docs. Remove this comment.
 -->
 # Summary
 
@@ -18,8 +19,6 @@ List only docs that exist. Variant groups are unlinked entries ("- [Feature]()")
 
 # Services
 
-- [REST]()
-  - [<ServiceName>](services/rest/<service>.md)
 - [SDK]()
   - [<SDK>](services/sdk/<sdk>.md)
 
@@ -27,5 +26,3 @@ List only docs that exist. Variant groups are unlinked entries ("- [Feature]()")
 
 - [Sequence]()
   - [<Flow>](flows/sequence/<flow>.md)
-- [Journey]()
-  - [<Journey>](flows/journey/<flow>.md)

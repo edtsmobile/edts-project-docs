@@ -43,11 +43,11 @@ Pick the mode from the user's words. The default is **Preview**.
 
 ## Sync — `docs/SUMMARY.md`
 
-`SUMMARY.md` lists the same docs as `docs/README.md`, in the same groups. Rebuild it from the index on every run, so docs written without this skill still appear.
+`SUMMARY.md` lists the local docs from `docs/README.md`, in the same groups. Rebuild it from the index on every run, so docs written without this skill still appear.
 
 - One part per type (`# Modules`, `# Services`, `# Flows`), and variant groups as unlinked entries (`- [Feature]()`) with their docs indented under them.
 - `[Docs Index](README.md)` first, then `Architecture` and `Documentation Status`.
-- List every doc in `docs/README.md`; leave out parts and groups with no docs. Pages listed but missing on disk make the build fail (`create-missing = false`).
+- List every local doc in `docs/README.md`; leave out parts and groups with no docs, and omit external links from **Shared docs** (shared `service/rest` and `flow/journey` docs live in `edts-mobile-docs`, outside `docs/`, and remain clickable on the home page `README.md`). Pages listed but missing on disk make the build fail (`create-missing = false`).
 - `book.toml`, `SUMMARY.md`, and `docs/theme/` are not docs: never list them in `docs/README.md`.
 
 ## Preview
@@ -59,7 +59,7 @@ Pick the mode from the user's words. The default is **Preview**.
    mdbook serve -n 127.0.0.1 -p 3000
    ```
    Run it as a background process so the run is not blocked. If port 3000 is taken by something else, use the next free port (3001, 3002, …). Never start a second server for the same project.
-4. **Open the right page.** Use `localhost` in the URL (a server the user started may listen on IPv6 only, which `127.0.0.1` would miss). Map a doc path to its page: `docs/flows/journey/warehouse-selection.md` → `http://localhost:3000/flows/journey/warehouse-selection.html`.
+4. **Open the right page.** Use `localhost` in the URL (a server the user started may listen on IPv6 only, which `127.0.0.1` would miss). Map a doc path to its page: `docs/flows/sequence/login-and-token-refresh.md` → `http://localhost:3000/flows/sequence/login-and-token-refresh.html`.
    - Right after docs were written or changed: open the first changed doc and list the other URLs in the report.
    - Otherwise: open the home page, `http://localhost:3000/`.
    - With a built-in browser (for example the Claude desktop app's browser pane), open it there. Without one, print the URLs. Do not open the user's own browser unless they ask.

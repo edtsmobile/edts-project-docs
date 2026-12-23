@@ -1,34 +1,35 @@
 <!--
-Option: service/rest — the app's own backend API, one doc per service class or API domain.
-Writes to docs/services/rest/<service>.md. Replace every <placeholder>. Never copy hostnames, keys, or tokens; name the config key instead. Remove this comment.
+Option: service/rest — the app's own backend API, shared across Android and iOS, one doc per backend service or API domain.
+Writes to edts-mobile-docs: docs/<product>/services/<service>.md. Replace every <placeholder>.
+Keep this doc focused on the API contract; leave client class names and file paths to app repo module docs. Mark platform-specific behavior inline with `Android:` / `iOS:`. Never copy hostnames, keys, or tokens; name the config key instead. Remove this comment.
 -->
-# <ServiceName>
+# <Service or Domain Name>
 
-<One or two sentences: which backend domain this covers (orders, points, auth) and what the app uses it for.>
+<One or two sentences: which backend service or API domain this covers (orders, points, auth) and what the apps use it for.>
 
-**Code:** `<path to service>` · **Repository:** `<Repository>` · **Base URL:** `<config key, e.g. HOST_URL>` · **Used by:** [<module>](../../modules/<variant>/<module>.md)
+**Product:** `<product>` · **Base URL config:** `<config key, e.g. Android: BASE_URL / iOS: HOST_URL>`
 
 ## Endpoints
 
-| Name | Method | Path | Request | Response | Called from |
-| --- | --- | --- | --- | --- | --- |
-| <short name> | `GET` | `<path constant or literal path>` | `<RequestType>` / query params | `<ResponseType>` | `<Service.method>` |
+| Name | Method | Path | Request | Response |
+| --- | --- | --- | --- | --- |
+| <short name> | `GET` | `<literal path, e.g. /v1/orders/{id}>` | <query params / JSON body summary> | <JSON payload summary> |
 
 ## Headers & Auth
 
-| Header | Value | Set by |
+| Header | Value | Notes |
 | --- | --- | --- |
-| `<Header>` | <what it contains, never a real value> | `<Type.method>` |
+| `<Header>` | <what it contains, never a real value> | <when sent; mark `Android:` / `iOS:` if different> |
 
 ## Response Handling
 
 **Success rule:** <e.g. HTTP 200 and body `status == "00"`>
 
-| Condition | App behaviour | Code |
-| --- | --- | --- |
-| <HTTP 401> | <refresh token, retry> | `<Type.method>` |
-| <non-200 with message> | <show message> | `<Type.method>` |
-| <no data / decode error> | <what happens> | `<Type.method>` |
+| Condition | Behaviour |
+| --- | --- |
+| <HTTP 401> | <refresh token, retry; mark `Android:` / `iOS:` if different> |
+| <non-200 with message> | <show message> |
+| <no data / decode error> | <what happens> |
 
 ## Endpoint Details
 
@@ -42,13 +43,13 @@ Writes to docs/services/rest/<service>.md. Replace every <placeholder>. Never co
 
 ## Caching & Retries
 
-- <Local copies, sync rules, retry or polling behaviour. "None" if none.>
+- <Local copies, sync rules, retry or polling behaviour. Mark `Android:` / `iOS:` if different. "None" if none.>
 
 ## Gotchas
 
-- **<Short trap name>.** <What goes wrong, where, and what to do instead.>
+- **<Short trap name>.** <What goes wrong and what to do instead. Mark `Android:` / `iOS:` if platform-specific.>
 
 ## Related
 
-- Flows: [<flow>](../../flows/<variant>/<flow>.md)
-- Models: `<path to request/response models>`
+- Journeys: [<journey>](../journeys/<flow>.md)
+- Services: [<service>](<other-service>.md)

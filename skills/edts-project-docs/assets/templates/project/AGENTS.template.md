@@ -6,6 +6,8 @@ Max 150 lines. Remove this comment.
 
 <One or two sentences: what the app does and who uses it.>
 
+Product: <product>
+
 ## Build & Test
 
 <!-- iOS -->

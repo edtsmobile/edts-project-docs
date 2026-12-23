@@ -33,4 +33,4 @@ Writes to docs/services/sdk/<sdk>.md. Never copy keys, tokens, or config file co
 ## Related
 
 - Modules: [<module>](../../modules/<variant>/<module>.md)
-- Flows: [<flow>](../../flows/<variant>/<flow>.md)
+- Flows: [<flow>](../../flows/sequence/<flow>.md), [<journey>](https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/journeys/<flow>.md)

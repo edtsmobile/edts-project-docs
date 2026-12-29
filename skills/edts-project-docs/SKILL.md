@@ -61,7 +61,7 @@ App repo (platform-specific docs):
         └── sequence/<flow>.md     # code calls across layers
 ```
 
-Team docs repo (`edtsmobile/edts-mobile-docs`, shared across Android and iOS per product):
+Team docs repo (`edtsmobile/edts-mobile-docs`, shared by every app and SDK of a product):
 
 ```
 <edts-mobile-docs>/
@@ -74,7 +74,7 @@ Team docs repo (`edtsmobile/edts-mobile-docs`, shared across Android and iOS per
 
 ## Shared Docs (`edtsmobile/edts-mobile-docs`)
 
-**Mandatory EDTS rule (always on):** a doc whose content is the same on Android and iOS lives **once per product** in `edtsmobile/edts-mobile-docs`; a doc about one app's code stays in the app repo. Today, **`service/rest`** and **`flow/journey`** are shared; everything else stays in the app repo.
+**Mandatory EDTS rule (always on):** a doc that is not about one repo's code lives **once per product** in `edtsmobile/edts-mobile-docs`, shared by every client of the product (Android app, iOS app, Android SDK, iOS SDK); a doc about one repo's code stays in that repo. A product's apps and SDKs share one `docs/<product>/` folder, because they call the same backend: never make a separate folder for the SDK of a product that also has an app. An SDK that is a product of its own (e.g. `feature-flag`) has its own folder; products that use it link to its docs and do not copy them. Today, **`service/rest`** and **`flow/journey`** are shared; everything else stays in the app repo.
 
 1. **Product slug:** read the `Product:` line from the app repo's `AGENTS.md` (kebab-case, e.g. `emart`). If it is missing, ask the user for the product slug and add `Product: <product>` to `AGENTS.md` first.
 2. **Where to write (never clone `edts-mobile-docs`):**
@@ -94,9 +94,9 @@ Team docs repo (`edtsmobile/edts-mobile-docs`, shared across Android and iOS per
    - Create or update each shared file and `docs/<product>/README.md` on that branch with `gh api -X PUT repos/edtsmobile/edts-mobile-docs/contents/<path>` (include `sha` when updating an existing file).
    - Open a **Draft PR** targeting `main`: `gh pr create --repo edtsmobile/edts-mobile-docs --base main --head <branch> --draft --title "..." --body "..."`.
    - Record the Draft PR URL in `docs/STATUS.md` (**PR** column) and in the final report.
-5. **One doc, no duplicates:** always check existing files in `docs/<product>/services/` or `journeys/` first (in the local clone or via `gh api`). If the other platform already wrote it, update it in place — never create a second copy.
-6. **Platform differences:** keep both platforms in one doc. Mark any platform-specific behavior inline with `Android:` / `iOS:`. Keep shared docs focused on the API contract or user journey; leave client class names and file paths in the app repo's module and sequence docs.
-7. **Update both indexes:** add every shared doc to `docs/<product>/README.md` in `edts-mobile-docs` (create it if missing) **and** to the **Shared docs** section of the app repo's `docs/README.md` using its GitHub URL: `https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/<services|journeys>/<name>.md`.
+5. **One doc, no duplicates:** always check existing files in `docs/<product>/services/` or `journeys/` first (in the local clone or via `gh api`). If another client (the other platform, or the product's app or SDK) already wrote it, update it in place — never create a second copy.
+6. **Client differences:** keep every client in one doc. Mark client-specific behavior inline with `Android:` / `iOS:`; if the product has both an app and an SDK, name the client instead: `Android app:`, `iOS app:`, `Android SDK:`, `iOS SDK:`. Keep shared docs focused on the API contract or user journey; leave code class names and file paths in the app repo's module and sequence docs.
+7. **Update both indexes:** add every shared doc to `docs/<product>/README.md` in `edts-mobile-docs` (if that folder or `README.md` does not exist, write no shared docs yet: a new product needs both in a PR of their own first, so add a `todo` row in `docs/STATUS.md` and report it) **and** to the **Shared docs** section of the app repo's `docs/README.md` using its GitHub URL: `https://github.com/edtsmobile/edts-mobile-docs/blob/main/docs/<product>/<services|journeys>/<name>.md`.
 8. **Existing local copies:** if an app repo already has `docs/services/rest/<name>.md` or `docs/flows/journey/<name>.md`, merge its content into the shared doc in `edts-mobile-docs` and replace the local file with a short pointer linking to the shared GitHub URL. Update `docs/README.md` (and `docs/SUMMARY.md` if `book.toml` exists).
 9. **Separate PR:** changes in `edts-mobile-docs` always go in their own PR (opened automatically as a Draft PR via `gh`, or opened by the user from a local clone). Merge the `edts-mobile-docs` PR before or alongside the app repo PR so the links in `docs/README.md` resolve immediately. List all created or updated files (and the Draft PR URL if opened) in the final report.
 

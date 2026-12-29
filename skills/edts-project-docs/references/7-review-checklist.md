@@ -24,7 +24,7 @@ Run this checklist before telling the user you are done.
 - No generic advice, no empty or "N/A" sections, no duplicated content between files.
 - Mermaid blocks use the ` ```mermaid ` fence and valid syntax.
 - Every local module, SDK service, and sequence flow doc sits in its variant folder (`docs/<type>/<variant>/`), every shared `service/rest` and `flow/journey` sits in `edts-mobile-docs/docs/<product>/<services|journeys>/`, and each path matches its row's **Type** in `docs/STATUS.md`.
-- **Shared docs check:** no second copy was created in `edts-mobile-docs` (checked existing files first); no new `docs/services/rest/` or `docs/flows/journey/` files were written in the app repo (existing ones were merged and replaced with links); shared docs contain no client-only file paths or broken relative `../../modules/` links, and platform differences are marked `Android:` / `iOS:`.
+- **Shared docs check:** no second copy was created in `edts-mobile-docs` (checked existing files first); no new `docs/services/rest/` or `docs/flows/journey/` files were written in the app repo (existing ones were merged and replaced with links); shared docs contain no client-only file paths or broken relative `../../modules/` links, and client differences are marked `Android:` / `iOS:` (or `Android app:`, `iOS app:`, `Android SDK:`, `iOS SDK:` when the product has an app and an SDK).
 
 ## Status File
 

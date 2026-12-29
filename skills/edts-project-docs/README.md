@@ -28,7 +28,7 @@ npx skills remove -g edts-project-docs
 
 Everything is plain Markdown, readable on GitHub/GitLab/Bitbucket, in any editor, and by coding agents. Each file starts from a template in [assets/templates/](assets/templates/).
 
-Docs about one app's code stay in the app repo. Docs whose content is the same on Android and iOS (`service/rest` and `flow/journey`) live **once per product** in `edtsmobile/edts-mobile-docs`, and are linked from the app repo's `docs/README.md`.
+Docs about one repo's code stay in that repo. Docs that are not about one repo's code (`service/rest` and `flow/journey`) live **once per product**, shared by every app and SDK of the product, in `edtsmobile/edts-mobile-docs`, and are linked from the app repo's `docs/README.md`.
 
 App repo:
 
@@ -50,7 +50,7 @@ App repo:
         └── sequence/<flow>.md     ← code calls across layers
 ```
 
-Team docs repo (`edtsmobile/edts-mobile-docs`, shared across Android and iOS per product):
+Team docs repo (`edtsmobile/edts-mobile-docs`, shared by every app and SDK of a product):
 
 ```
 <edts-mobile-docs>/
@@ -95,7 +95,7 @@ The contract between the app and something outside it. Pick the variant by askin
 | | `service/rest` (shared) | `service/sdk` (app repo) |
 | --- | --- | --- |
 | **Lives in** | `edts-mobile-docs/docs/<product>/services/<service>.md` | `docs/services/sdk/<sdk>.md` |
-| **Use for** | The app's own backend: one doc per backend service or API domain (shared by Android and iOS; platform differences marked `Android:` / `iOS:`) | A third-party or in-house SDK: one doc per SDK, even if several of its products are used |
+| **Use for** | The app's own backend: one doc per backend service or API domain (shared by every app and SDK of the product; client differences marked `Android:` / `iOS:`, or `Android app:` / `Android SDK:` … when the product has both) | A third-party or in-house SDK: one doc per SDK, even if several of its products are used |
 | **Answers** | "Which endpoint, what goes in and out, and how are errors handled?" | "How is it set up per environment, what do we use, and what data leaves the app?" |
 | **Sections** | Header (product, base URL config key) · Endpoints (method, literal path, request/response summary) · Headers & Auth · Response Handling (exact success rule + every failure branch) · Endpoint Details (only non-obvious fields) · Caching & Retries · Gotchas · Related | Header (dependency + version, where initialised) · Setup (config files, keys, per environment) · Features Used · Data Sent (and whether it is personal data) · Gotchas · Related |
 | **Emart example** | `edts-mobile-docs`: `docs/emart/services/auth.md` | `docs/services/sdk/firebase.md` |
@@ -109,20 +109,20 @@ Something that crosses modules. Pick the variant by asking: is the reader follow
 | | `flow/sequence` (app repo) | `flow/journey` (shared) |
 | --- | --- | --- |
 | **Lives in** | `docs/flows/sequence/<flow>.md` | `edts-mobile-docs/docs/<product>/journeys/<flow>.md` |
-| **Use for** | A process across code layers: login + token refresh, push handling, checkout | Mostly screens and user choices: onboarding, registration, scanning a rack (shared by Android and iOS; platform differences marked `Android:` / `iOS:`) |
+| **Use for** | A process across code layers: login + token refresh, push handling, checkout | Mostly screens and user choices: onboarding, registration, scanning a rack (shared by every app and SDK of the product; client differences marked `Android:` / `iOS:`, or `Android app:` / `Android SDK:` … when the product has both) |
 | **Answers** | "Which code calls which, and what happens when it fails?" | "What does the user do, step by step, and where can it branch?" |
 | **Sections** | Trigger + modules/services involved · Happy Path (mermaid sequence diagram + numbered steps) · Failure Paths (failure, detected in, what happens) · Gotchas | Product + entry points · Map (mermaid flowchart of screens) · Steps (screen, user does, app does) · Branches & Exits · Gotchas · Related |
 | **Emart example** | `docs/flows/sequence/login-and-token-refresh.md` | `edts-mobile-docs`: `docs/emart/journeys/warehouse-selection.md` |
 
 Every arrow and step must match code the agent actually opened.
 
-### Shared docs across Android and iOS
+### Shared docs across apps and SDKs
 
 `service/rest` and `flow/journey` docs are shared once per product in `edtsmobile/edts-mobile-docs`:
 
-- `AGENTS.md` carries a `Product: <product>` slug shared by the Android and iOS repos.
+- `AGENTS.md` carries a `Product: <product>` slug shared by every app and SDK repo of the product (for example, an Android app, an iOS app, and an Android SDK of one product all use the same slug and the same `docs/<product>/` folder).
 - **No local clone required:** if no local clone of `edts-mobile-docs` is in context, the agent uses the `gh` CLI (GitHub API) to check existing docs, create a branch from `main` (following the branch naming convention in `edts-mobile-docs`), commit the changes, and open a **Draft PR** targeting `main` in `edtsmobile/edts-mobile-docs` (it never clones the repo). If a local clone path is already provided, it edits files there instead.
-- If the other platform already wrote the doc, the agent updates it in place instead of creating a duplicate.
+- If another client (the other platform, or the product's app or SDK) already wrote the doc, the agent updates it in place instead of creating a duplicate.
 - Existing `docs/services/rest/` or `docs/flows/journey/` files in an app repo are merged into `edts-mobile-docs` and replaced with links.
 - Changes in `edts-mobile-docs` go in their own PR (listed with its Draft PR URL in the final report). Merge it before or alongside the app repo PR so links in `docs/README.md` resolve immediately.
 

@@ -46,7 +46,7 @@ Start with `AGENTS.md` in the project root for build steps, configuration, and g
 
 ## Shared docs
 
-Cross-platform docs shared by Android and iOS live in [`edtsmobile/edts-mobile-docs`](https://github.com/edtsmobile/edts-mobile-docs/tree/main/docs/<product>).
+Docs shared by every app and SDK of this product live in [`edtsmobile/edts-mobile-docs`](https://github.com/edtsmobile/edts-mobile-docs/tree/main/docs/<product>).
 
 ### Services (REST)
 

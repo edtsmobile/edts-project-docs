@@ -1,7 +1,7 @@
 <!--
-Option: flow/journey — a user journey that is mostly screens and choices (onboarding, registration, first scan), shared across Android and iOS.
+Option: flow/journey — a user journey that is mostly screens and choices (onboarding, registration, first scan), shared by every app and SDK of the product.
 Writes to edts-mobile-docs: docs/<product>/journeys/<flow>.md. Every step must match screens and behavior verified in code.
-Leave client code paths and module links to app repo docs; mark platform-specific steps or branches inline with `Android:` / `iOS:`. Remove this comment.
+Leave client code paths and module links to app repo docs; mark client-specific steps or branches inline with `Android:` / `iOS:` (or `Android app:`, `iOS app:`, `Android SDK:`, `iOS SDK:` when the product has an app and an SDK). Remove this comment.
 -->
 # <Journey Name>
 
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Gotchas
 
-- <Steps that can be skipped, back-navigation traps, data kept between steps. Mark `Android:` / `iOS:` if platform-specific.>
+- <Steps that can be skipped, back-navigation traps, data kept between steps. If client-specific, mark `Android:` / `iOS:`, or `Android app:` / `Android SDK:` … when the product has an app and an SDK.>
 
 ## Related
 

@@ -29,9 +29,9 @@ Prioritise when there are many modules: Core/shared modules first, then the feat
 - Trace the flow through real code. Every arrow and step must correspond to code or an API value you found.
 - **`flow/sequence` (app repo):** use real type names as diagram participants and real file paths in steps.
 - **`flow/journey` (shared in `edts-mobile-docs`):**
-  - Check existing files in `docs/<product>/journeys/` of `edts-mobile-docs` first (local clone or `gh api`); if the other platform already wrote the journey, update it in place rather than creating a second copy.
+  - Check existing files in `docs/<product>/journeys/` of `edts-mobile-docs` first (local clone or `gh api`); if another client (the other platform, or the product's app or SDK) already wrote the journey, update it in place rather than creating a second copy.
   - Keep it focused on screens, user actions, app behavior, and branches — leave client code paths and module links in the app repo's `module/feature` and `flow/sequence` docs.
-  - Mark any platform-specific step or branch inline with `Android:` / `iOS:`.
+  - Mark any client-specific step or branch inline with `Android:` / `iOS:`; if the product has both an app and an SDK, name the client instead: `Android app:`, `iOS app:`, `Android SDK:`, `iOS SDK:`.
   - If the app repo already has `docs/flows/journey/<flow>.md`, merge it into the shared doc and replace the local file with a link to the shared GitHub URL.
   - Update both `<edts-mobile-docs>/docs/<product>/README.md` and the **Shared docs** section of the app repo's `docs/README.md`.
 - List failure paths and exits (expired token, network error, cancelled payment) — they are what people need the doc for.

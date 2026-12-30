@@ -1,7 +1,7 @@
 <!--
-Option: service/rest — the app's own backend API, shared across Android and iOS, one doc per backend service or API domain.
+Option: service/rest — the app's own backend API, shared by every app and SDK of the product, one doc per backend service or API domain.
 Writes to edts-mobile-docs: docs/<product>/services/<service>.md. Replace every <placeholder>.
-Keep this doc focused on the API contract; leave client class names and file paths to app repo module docs. Mark platform-specific behavior inline with `Android:` / `iOS:`. Never copy hostnames, keys, or tokens; name the config key instead. Remove this comment.
+Keep this doc focused on the API contract; leave client class names and file paths to app repo module docs. Mark client-specific behavior inline with `Android:` / `iOS:` (or `Android app:`, `iOS app:`, `Android SDK:`, `iOS SDK:` when the product has an app and an SDK). Never copy hostnames, keys, or tokens; name the config key instead. Remove this comment.
 -->
 # <Service or Domain Name>
 
@@ -47,7 +47,7 @@ Keep this doc focused on the API contract; leave client class names and file pat
 
 ## Gotchas
 
-- **<Short trap name>.** <What goes wrong and what to do instead. Mark `Android:` / `iOS:` if platform-specific.>
+- **<Short trap name>.** <What goes wrong and what to do instead. If client-specific, mark `Android:` / `iOS:`, or `Android app:` / `Android SDK:` … when the product has an app and an SDK.>
 
 ## Related
 

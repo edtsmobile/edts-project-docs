@@ -25,7 +25,7 @@ Markdown in `AGENTS.md` and `docs/`. Never touches source files.
 | D03 | `docs/modules/core/<module>.md` | module/core | todo | | | |
 | D04 | `docs/modules/feature/<area>.md` | module/feature | todo | | | |
 | D05 | `docs/flows/sequence/<flow>.md` | flow/sequence | todo | | | |
-| D06 | `edts-mobile-docs: docs/<product>/journeys/<flow>.md` | flow/journey | todo | | | shared with Android/iOS |
+| D06 | `edts-mobile-docs: docs/<product>/journeys/<flow>.md` | flow/journey | todo | | | shared by every client of the product |
 
 ## Service Tasks
 
